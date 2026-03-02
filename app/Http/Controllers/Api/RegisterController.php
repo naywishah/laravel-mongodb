@@ -15,8 +15,8 @@ class RegisterController extends Controller
     public function __invoke(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'name' => 'required',
-            'email' => 'required|email|unique:users',
+            'name' => 'required|max:255',
+            'email' => 'required|email|max:225|unique:users',
             'password' => 'required|min:8',
         ]);
 

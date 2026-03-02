@@ -28,16 +28,16 @@ class ScoreController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'nama' => 'required|string|max:255',
-            'tugas' => 'required|numeric',
-            'uts' => 'required|numeric',
-            'uas' => 'required|numeric',
+            'tugas' => 'required|numeric|min:0|max:100',
+            'uts' => 'required|numeric|min:0|max:100',
+            'uas' => 'required|numeric|min:0|max:100',
             'nis' => 'required',
         ]);
         if ($validator->fails()) {
             return response()->json([$validator->errors()]);
         }
         $data = Score::create($request->all());
-        return new ScoreResource(true, 'Data berhasil ditambahkan', $data);
+        return new ScoreResource( true, 'Data berhasil ditambahkan', $data);
     }
 
     /**
